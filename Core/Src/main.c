@@ -98,6 +98,8 @@ int main(void)
   MX_CAN1_Init();
   MX_TIM9_Init();
   /* USER CODE BEGIN 2 */
+  // Without a filter bank, bxCAN drops every received frame
+  CAN1_FilterConfig();
 
   //before CAN1 Start, Enable Interrupt
   if( HAL_CAN_ActivateNotification(&hcan1, CAN_IT_TX_MAILBOX_EMPTY | CAN_IT_RX_FIFO0_MSG_PENDING | CAN_IT_BUSOFF) != HAL_OK)
@@ -306,7 +308,7 @@ void CAN1_Tx(void)
 
 	HAL_GPIO_TogglePin (GPIOD, GPIO_PIN_12);
 
-	if( HAL_CAN_AddTxMessage (&hcan1, &TxHeader, msg, &TxMailbox) != HAL_OK)
+	if( HAL_CAN_AddTxMessage (&hcan1, &TxHeader, &msg, &TxMailbox) != HAL_OK)
 	{
 		Error_Handler();
 	}
